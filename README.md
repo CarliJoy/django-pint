@@ -149,6 +149,14 @@ data in a database, you could invalidate your data! So be sure you know what you
 doing!
 Still only adding units should be okay.
 
+### Customising widget attributes
+
+`QuantityWidget` applies `attrs` to both controls. Use `number_attrs` or
+`select_attrs` to add or override attributes on just one control. For example,
+`QuantityWidget(attrs={"class": "weight"}, number_attrs={"step": "0.1"}, select_attrs={"title": "Unit"})`
+gives both controls the same CSS class. Only the number input gets the custom
+step and only the unit selector gets the title.
+
 ## Development
 
 ### Preparation
