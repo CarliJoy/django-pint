@@ -241,6 +241,35 @@ class TestWidgets(TestCase):
 
 
 class TestQuantityWidgetSignature(SimpleTestCase):
+    def test_individual_attributes(self):
+        widget = QuantityWidget(
+            attrs={"class": "shared", "title": "Weight"},
+            number_attrs={"class": "amount", "step": "0.1"},
+            select_attrs={"class": "unit", "data-units": "mass"},
+            unit_choices=["gram"],
+        )
+        number, select = widget.get_context("weight", None, {})["widget"]["subwidgets"]
+        self.assertEqual(
+            number["attrs"], {"class": "amount", "title": "Weight", "step": "0.1"}
+        )
+        self.assertEqual(
+            select["attrs"], {"class": "unit", "title": "Weight", "data-units": "mass"}
+        )
+
+    def test_shared_id_is_suffixed_by_multiwidget(self):
+        widget = QuantityWidget(attrs={"id": "weight"}, unit_choices=["gram"])
+        number, select = widget.get_context("weight", None, {})["widget"]["subwidgets"]
+        self.assertEqual(number["attrs"]["id"], "weight_0")
+        self.assertEqual(select["attrs"]["id"], "weight_1")
+
+    def test_default_step_only_applies_to_number(self):
+        attrs = {"class": "shared"}
+        widget = QuantityWidget(attrs=attrs, unit_choices=["gram"])
+        number, select = widget.get_context("weight", None, {})["widget"]["subwidgets"]
+        self.assertEqual(number["attrs"], {"class": "shared", "step": "any"})
+        self.assertEqual(select["attrs"], {"class": "shared"})
+        self.assertEqual(attrs, {"class": "shared"})
+
     def test_unit_choices_accepted(self):
         widget = QuantityWidget(
             base_units="gram", unit_choices=["gram", "ounce", "kilogram"]

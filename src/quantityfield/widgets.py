@@ -10,7 +10,14 @@ from .units import ureg
 
 class QuantityWidget(MultiWidget):
     def __init__(
-        self, *, attrs=None, base_units=None, unit_choices=None, allowed_types=None
+        self,
+        *,
+        attrs=None,
+        number_attrs=None,
+        select_attrs=None,
+        base_units=None,
+        unit_choices=None,
+        allowed_types=None,
     ):
         if allowed_types is not None and unit_choices is not None:
             raise TypeError(
@@ -27,10 +34,14 @@ class QuantityWidget(MultiWidget):
         self.ureg = ureg
         choices = self.get_choices(unit_choices)
         self.base_units = base_units
-        attrs = attrs or {}
-        attrs.setdefault("step", "any")
-        widgets = (NumberInput(attrs=attrs), Select(attrs=attrs, choices=choices))
-        super().__init__(widgets, attrs)
+        attrs = dict(attrs or {})
+        # MultiWidget adds a unique suffix to the shared ID for each control.
+        parent_attrs = {"id": attrs.pop("id")} if "id" in attrs else {}
+        widgets = (
+            NumberInput(attrs={"step": "any", **attrs, **(number_attrs or {})}),
+            Select(attrs={**attrs, **(select_attrs or {})}, choices=choices),
+        )
+        super().__init__(widgets, parent_attrs)
 
     def get_choices(self, unit_choices=None):
         unit_choices = unit_choices or dir(self.ureg)

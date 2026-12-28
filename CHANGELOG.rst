@@ -2,6 +2,10 @@
 Changelog
 =========
 
+Unreleased
+==========
+- Allow separate ``number_attrs`` and ``select_attrs`` on ``QuantityWidget``. Apply the default ``step`` only to the number input (`issue #102 <https://github.com/CarliJoy/django-pint/issues/102>`_)
+
 Version 1.1.0
 =============
 - Fix ``QuantityFormFieldMixin.clean()`` rejecting a ``Quantity`` value with "Enter a number.", which made a disabled field with a ``Quantity`` as its initial value always fail validation (`issue #141 <https://github.com/CarliJoy/django-pint/issues/141>`_)
